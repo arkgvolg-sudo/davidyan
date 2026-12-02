@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Разбор демо · АБ «Давидян и партнёры»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine:#7D1531;
+    --ink:#1B1B1D;
+    --mut:#8C8A8E;
+    --mut-2:#B7B4B8;
+    --line:#E9E7E9;
+    --line-2:#F1EFF1;
+    --bg:#FFFFFF;
+    --tint:#FBF9FA;
+    --green:#1F7A4D;
+    --amber:#B26A00;
+    --red:#B01E32;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--tint);color:var(--ink);
+    font-family:"Golos Text",-apple-system,Segoe UI,Roboto,sans-serif;
+    font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--wine);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .sheet{max-width:820px;margin:26px auto;background:var(--bg);
+    border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    box-shadow:0 1px 2px rgba(0,0,0,.03),0 14px 40px rgba(50,10,25,.05)}
+  .pad{padding:34px 40px}
+
+  .top{display:flex;align-items:center;gap:10px}
+  .logo{display:inline-flex;width:28px;height:28px;border-radius:8px;background:var(--wine);
+    color:#fff;align-items:center;justify-content:center;font-weight:700;font-size:17px;line-height:1}
+  .wordmark{font-weight:700;font-size:16px;letter-spacing:.01em}
+  .top .tail{margin-left:auto;font-size:12px;color:var(--mut)}
+
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:600}
+  h1{font-weight:700;font-size:26px;line-height:1.15;margin:20px 0 0;letter-spacing:-.01em}
+  .meta{margin-top:12px;font-size:13.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 18px}
+  .meta b{color:var(--ink);font-weight:500}
+
+  .scoreline{margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding-top:20px;border-top:1px solid var(--line)}
+  .scoreline .pct{font-size:30px;font-weight:700;letter-spacing:-.02em}
+  .scoreline .of{font-size:13.5px;color:var(--mut)}
+  .zone{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;margin-left:auto}
+  .zone .dot{width:8px;height:8px;border-radius:50%}
+  .zone span{color:var(--mut);font-weight:500}
+
+  .block{margin-top:30px}
+  .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);
+    font-weight:600;margin-bottom:12px}
+
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .lk{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;transition:border-color .12s,background .12s}
+  .lk:hover{border-color:var(--wine);background:var(--tint);text-decoration:none}
+  .lk .ic{width:20px;height:20px;color:var(--wine);flex:0 0 20px}
+  .lk .tx b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+  .lk .tx span{font-size:12px;color:var(--mut)}
+  .lk .go{margin-left:auto;color:var(--wine);font-size:15px}
+
+  .note{font-size:13.5px;color:var(--ink);margin:-2px 0 16px;padding-left:12px;border-left:2px solid var(--wine)}
+  .qual{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .qrow{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .q{padding:12px 16px;border-top:1px solid var(--line-2)}
+  .q:nth-child(odd){border-right:1px solid var(--line-2)}
+  .qrow:first-child .q{border-top:none}
+  .q .k{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);font-weight:600}
+  .q .v{margin-top:3px;font-size:14px;font-weight:500}
+  .mark{font-weight:700}
+  .mark.no{color:var(--red)} .mark.yes{color:var(--amber)} .mark.deal{color:var(--green)}
+
+  .bar{margin-bottom:14px}
+  .bar:last-child{margin-bottom:0}
+  .bar .bt{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px}
+  .bar .bt .nm{font-weight:500}
+  .bar .bt .vv{color:var(--mut)}
+  .bar .bt .vv b{color:var(--ink)}
+  .trk{height:7px;border-radius:5px;background:var(--line-2)}
+  .fil{height:100%;border-radius:5px;background:var(--wine)}
+
+  .pc{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .panel{border-radius:18px;padding:22px 24px;border:1px solid var(--line)}
+  .panel.good{background:#EAF5EE;border-color:#D4E8DC}
+  .panel.bad{background:#FBF0F1;border-color:#F0DCE0}
+  .panel h3{margin:0 0 16px;font-weight:700;font-size:16px;display:flex;align-items:center;gap:9px}
+  .panel.good h3{color:var(--green)}
+  .panel.bad h3{color:var(--red)}
+  .panel h3 svg{width:18px;height:18px;flex:0 0 18px}
+  .panel ul{margin:0;padding:0;list-style:none;display:grid;gap:13px}
+  .panel li{font-size:13.5px;line-height:1.5;padding-left:20px;position:relative}
+  .panel li::before{position:absolute;left:0;top:0;font-weight:700;font-size:13px}
+  .panel.good li::before{content:"✓";color:var(--green)}
+  .panel.bad li::before{content:"→";color:var(--red)}
+  .panel li b{font-weight:600}
+
+  .todo{display:grid;gap:12px}
+  .ti{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);
+    border-radius:13px;padding:15px 18px}
+  .ti .n{font-weight:700;font-size:19px;color:var(--wine);line-height:1.2;min-width:20px}
+  .ti p{margin:0;font-size:14px}
+  .ti p b{font-weight:600}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td{padding:11px 4px;border-bottom:1px solid var(--line-2)}
+  td.s{text-align:right;font-weight:600;white-space:nowrap;color:var(--mut)}
+  td.s b{color:var(--ink)}
+  tr.tot td{border-bottom:none;border-top:1.5px solid var(--line);padding-top:14px;font-weight:700}
+  tr.tot td.s{color:var(--wine)}
+  .fn{font-size:12px;color:var(--mut);margin:14px 0 0}
+  .ts{display:block;color:var(--mut-2);font-size:11px;margin-top:4px}
+
+  .view{overflow:hidden;transition:height .32s cubic-bezier(.4,0,.2,1)}
+  .track{display:flex;transition:transform .32s cubic-bezier(.4,0,.2,1)}
+  .slide{flex:0 0 auto}
+
+  .nav{display:flex;align-items:center;justify-content:center;gap:16px;padding:16px 40px 26px}
+  .arw{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;
+    color:var(--wine);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    transition:border-color .12s,background .12s,opacity .12s}
+  .arw:hover:not(:disabled){border-color:var(--wine);background:var(--tint)}
+  .arw:disabled{color:var(--mut-2);cursor:default;opacity:.5}
+  .dots{display:flex;gap:8px}
+  .dt{width:7px;height:7px;border-radius:50%;background:var(--line);cursor:pointer;transition:background .15s,width .15s}
+  .dt.on{background:var(--wine);width:20px;border-radius:4px}
+  .pageno{font-size:12px;color:var(--mut);min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
+
+  .chips{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink);
+    padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+  .chip .dot{width:7px;height:7px;border-radius:50%}
+
+  .map{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .mrow{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1.15fr);align-items:center;
+    gap:6px;padding:13px 16px;border-top:1px solid var(--line-2)}
+  .mrow:first-child{border-top:none}
+  .mrow .pain{font-weight:500;font-size:13.5px}
+  .mrow .pain.none{color:var(--mut-2)}
+  .mrow .arr{text-align:center;color:var(--mut-2);font-size:14px}
+  .mrow .case{font-size:13px;color:var(--mut);line-height:1.4}
+  .mrow .case b{color:var(--ink);font-weight:600;font-size:13.5px}
+  .badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;
+    padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .badge.ok{background:#EAF5EE;color:var(--green)}
+  .badge.weak{background:#FBF4E6;color:var(--amber)}
+  .badge.extra{background:#FBF0F1;color:var(--red)}
+  .badge.miss{background:#FBF0F1;color:var(--red)}
+
+  /* --- раскрывающиеся строки карты (клик по строке → разбор кейса; штатная часть шаблона) --- */
+  .map .mitem{border-top:1px solid var(--line-2)}
+  .map .mitem:first-child{border-top:none}
+  .map .mitem .mrow{border-top:none;cursor:pointer;
+    grid-template-columns:minmax(0,1fr) 20px minmax(0,1.15fr) 16px;transition:background .12s}
+  .map .mitem .mrow:hover{background:var(--tint)}
+  .map .chev{color:var(--mut-2);font-size:15px;text-align:center;line-height:1;
+    transition:transform .25s,color .25s;user-select:none}
+  .map .mitem.open .chev{transform:rotate(90deg);color:var(--wine)}
+  .map .mdetail{max-height:0;overflow:hidden;background:var(--tint);
+    transition:max-height .32s cubic-bezier(.4,0,.2,1),padding .32s cubic-bezier(.4,0,.2,1);padding:0 16px}
+  .map .mitem.open .mdetail{max-height:1000px;padding:2px 16px 16px}
+  .map .mdetail p{margin:0;font-size:13px;line-height:1.55;color:var(--ink);
+    border-left:2px solid var(--wine);padding-left:12px}
+  .map .mdetail .sc{font-weight:700;color:var(--wine)}
+  .map .hint{font-size:11px;color:var(--mut-2);font-weight:500;margin-left:6px}
+
+  @media (max-width:640px){
+    .pad{padding:26px 22px}
+    .links,.qrow,.pc{grid-template-columns:1fr}
+    .q:nth-child(odd){border-right:none}
+    .q:nth-child(2){border-top:1px solid var(--line-2)}
+    .pc{gap:22px}
+    .mrow{grid-template-columns:1fr;gap:4px}
+    .mrow .arr{display:none}
+    .map .mitem .mrow{grid-template-columns:1fr;gap:4px}
+    .map .chev{display:none}
+  }
+  @media print{
+    body{background:#fff}
+    .sheet{border:none;box-shadow:none;margin:0;max-width:none}
+    .view{height:auto!important}
+    .track{width:100%!important;transform:none!important;display:block}
+    .slide{width:100%!important}
+    .slide+.slide{margin-top:30px;page-break-before:always}
+    .nav{display:none}
+    .map .mdetail{max-height:none!important;padding:2px 16px 16px!important}
+    .map .chev{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="view" id="view">
+    <div class="track" id="track">
+
+      <div class="slide">
+        <div class="pad">
+          <div class="top">
+            <span class="logo">D</span><span class="wordmark">doczilla</span>
+            <span class="tail">Разбор демо · v5.4</span>
+          </div>
+
+          <div style="margin-top:24px" class="eyebrow">AI-ревьюер · Рабочее место юриста</div>
+          <h1>АБ «Давидян и партнёры»</h1>
+          <div class="meta">
+            <span><b>Кристина Власова</b> · BDM · показ вёл Кирилл</span>
+            <span><b>Дмитрий Сальченко</b> · внедряет ИИ в юркоманды, подбирает решение для бюро</span>
+            <span>13 пользователей по брифу</span>
+            <span>26.11.2026</span>
+          </div>
+
+          <div class="scoreline">
+            <span class="pct">43,6%</span>
+            <span class="of">48 из 110 баллов</span>
+            <span class="zone"><span class="dot" style="background:#B01E32"></span>Красная зона <span>Слабо · до жёлтой не хватает 20 баллов</span></span>
+          </div>
+
+          <div class="chips">
+            <span class="chip"><span class="dot" style="background:#B7B4B8"></span>Бонус не начислен</span>
+            <span class="chip"><span class="dot" style="background:#B26A00"></span>Демо расфокусировано</span>
+          </div>
+
+          <p class="fn" style="margin-top:8px">Критичных провалов нет. Потолок по расфокусу (A2.3 = 3) применим, но на итог не повлиял: сырой результат 43,6% и так ниже порога 85,0%. Красная зона получилась из-за низких баллов по факту (Развилка «чья форма документов» не закрыта, ключевые боли показаны вполсилы, неподтверждённые гарантии юристам, закрытие без параметров пилота), а не из-за потолка.</p>
+
+          <div class="block">
+            <div class="links">
+              <a class="lk" href="https://crm.doczilla.pro/crm/deal/details/7935/" target="_blank" rel="noopener">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>
+                <span class="tx"><b>Сделка в CRM</b><span>№7935</span></span><span class="go">↗</span>
+              </a>
+              <a class="lk" href="https://us02web.zoom.us/rec/share/arIwoxxdwOFI9vJFPtXUFGaJwV3EdGLiv6fXTuJz0uf6WkguH1QQrbiY20XBPOXa.yZ4K1whCCpLZnEl6" target="_blank" rel="noopener">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span class="tx"><b>Запись демо</b><span>Zoom · 1:00:18 · код доступа в карточке CRM</span></span><span class="go">↗</span>
+              </a>
+              <div class="lk" style="grid-column:1 / -1">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h9l5 5v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg>
+                <span class="tx"><b>Расшифровка демо</b><span>АБ ДАВИДЯН И ПАРТНЕРЫ.mp4.docx · с таймкодами (файл, ссылки нет)</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="lbl">О компании</div>
+            <div class="note">Адвокатское бюро в Самаре (Киевская ул., 14), ИНН 6316221889, ОГРН 1166313096729, зарегистрировано 16.05.2016 (по данным Rusprofile). Управляющий партнёр по открытым данным — Давидян Юрий Сергеевич; в записи звучит «Юра», который должен «принять решение» (совпадение по имени, в записи не подтверждено). Размер по брифу SDR: 13 юристов (управляющий партнёр, около 5 старших и 7 младших). Бухгалтерская отчётность и выручка в найденных открытых источниках не обнаружены. Сайт: <a href="https://abdavidyan.ru" target="_blank" rel="noopener">abdavidyan.ru</a> (по данным 2ГИС).</div>
+          </div>
+
+          <div class="block">
+            <div class="lbl">Статус в CRM</div>
+            <div class="note">Данные блока ниже внесены сейлзом в карточку после демо (демо 26.11 в 16:00, карточка создана в 18:01) — это не оценка ревьюера. Решения BDR, SDR и руководителя BDR в CRM на 27.11.2026: «Решение не принималось», задача «Принять решение по переводу лида в сделку» открыта; по информации пользователя решение — «в сделку». Расхождения с записью: «проверку договоров», «сверку больших массивов» и «рецензирование» клиент в записи не называл, а список из семи задач совпадает с письмом клиента от 24.11 и брифом SDR, то есть это ожидания до демо. Не отражено: вопрос легальности доступа к моделям и ответы Doczilla, цена и сравнение с подпиской Claude, тест на 3–4 аккаунта «на следующей неделе», условия вне продукта (скиллы и проекты, кастомные MCP, аналитика расхода, экспорт, биллинг через Jeffit), партнёрская программа. Бриф: клиент сравнивает облако и закрытый контур, на записи Кирилл сразу назвал облако оптимальным (00:04:57).</div>
+            <div class="qual">
+              <div class="qrow">
+                <div class="q"><div class="k">Есть проблема</div><div class="v"><span class="mark deal">Да</span></div></div>
+                <div class="q"><div class="k">Есть потребность</div><div class="v"><span class="mark deal">Да</span></div></div>
+              </div>
+              <div class="qrow">
+                <div class="q"><div class="k">Описание проблемы</div><div class="v">Раньше у них был настроенный под рабочие процессы Клод — сейчас все заблокировано. Ищут альтернативу, сейчас тестируют ещё Когневиа. Ускорить работу в бюро путем обработки массива данных, работы и поиска судебной практики, подготовки процессуальных документов, работа в текстовом редакторе.</div></div>
+                <div class="q"><div class="k">Описание потребности</div><div class="v">Вернуть на рельсы оптимизированную и автоматизированную работу внутри бюро. Задачи: анализ и сверка больших массивов документов; поиск и проверка судебной практики; составление и проверка договоров; подготовка процессуальных документов; работа в Word и рецензирование документов; совместное ведение проектов, сохранение и передача контекста дел между сотрудниками; формирование общей базы знаний бюро, создание индивидуальных и общих инструкций.</div></div>
+              </div>
+              <div class="qrow">
+                <div class="q"><div class="k">Способ решения</div><div class="v">Рабочее место юриста</div></div>
+                <div class="q"><div class="k">Признаки не-сделки</div><div class="v"><span class="mark deal">Нет</span> · причины не заполнены</div></div>
+              </div>
+              <div class="qrow">
+                <div class="q"><div class="k">Сделка автоматически</div><div class="v"><span class="mark deal">Да</span></div></div>
+                <div class="q"><div class="k">Решение BDR</div><div class="v"><span class="mark yes">Решение не принималось</span></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="lbl">Из чего сложился балл</div>
+            <div class="bar"><div class="bt"><span class="nm">Блок А — переговорные критерии</span><span class="vv"><b>24</b> / 62</span></div><div class="trk"><div class="fil" style="width:39%"></div></div></div>
+            <div class="bar"><div class="bt"><span class="nm">Блок Б — модули демо</span><span class="vv"><b>24</b> / 48</span></div><div class="trk"><div class="fil" style="width:50%"></div></div></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="pad">
+          <div class="top">
+            <span class="logo">D</span><span class="wordmark">doczilla</span>
+            <span class="tail">Разбор демо · v5.4</span>
+          </div>
+
+          <div class="block" style="margin-top:26px">
+            <div class="lbl">Кратко о демо</div>
+            <div class="note">Развилка «чья форма документов» не закрыта: клиент говорил про «составление договоров, претензий, исков» и «практику», но типовые это документы или нетиповые и по чьей форме, никто не спросил (00:00:58–00:01:53), а в брифе SDR те же поля пустые. Встреча шла как консультация «вопрос-ответ» с презентацией новой функции «диск и память», а не как показ под выбранные боли: практика и нормативка показаны словами и одной ссылкой на ст. 222 ГК, анонимизация объяснена голосом, составление претензий и исков не показано. Главная системная проблема — неподтверждённые гарантии юрфирме («мамой клянусь», «они закрывают глаза», «мы не оператор ПДн», A5.2 = 0) и закрытие без параметров пилота и цены. Сильные стороны: честные границы продукта и экономики, живой редактор, клиент сам просит тест. CRM заполнена после демо и повторяет письмо клиента и бриф; решения BDR и SDR стоят «Решение не принималось», хотя названо «в сделку».</div>
+          </div>
+
+          <div class="block">
+            <div class="pc">
+              <div class="panel good">
+                <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Что сработало</h3>
+                <ul>
+                  <li><b>Честные границы продукта</b> — сканы и картинки не анонимизируются, генерация только в docx, «пока нельзя», «не знаю, боюсь соврать», Гарант работает «как Искра, не очень». Для юристов это важнее красивого ответа.<span class="ts">00:07:19–00:09:23 · 00:41:42–00:42:18 · 00:58:55–01:00:18</span></li>
+                  <li><b>Честная экономика</b> — прямо сказано, что запрос дороже подписки Claude и API «даже больше» чем в четыре раза; показана цена одной задачи (21 кредит, около 20 рублей) и ориентир по докупке (40 тысяч кредитов за 50 тысяч рублей). Клиент не получит сюрприз в счёте.<span class="ts">00:22:37–00:23:18 · 00:43:48–00:44:33 · 00:50:03–00:50:38</span></li>
+                  <li><b>Показ под «общий контекст по делу»</b> — индексация общего диска и поиск прошлых заключений на юрфирменном примере («заключение про выход на строительную площадку без договора»); клиент вовлёкся вопросом про доступ из нового чата.<span class="ts">00:19:13–00:21:28</span></li>
+                  <li><b>Живой редактор</b> — правки в режиме треков, история версий, совместная работа; закрыт вопрос клиента про версии.<span class="ts">00:17:17–00:19:12</span></li>
+                  <li><b>Конкурентный контекст и интерес клиента</b> — вопрос «между кем выбираете?», клиент назвал альтернативу и сам попросил пробный доступ.<span class="ts">00:51:20–00:54:29</span></li>
+                </ul>
+              </div>
+              <div class="panel bad">
+                <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 8v5M12 16h.01M12 3l9 16H3l9-16z"/></svg>Что провалилось</h3>
+                <ul>
+                  <li><b>Развилка не закрыта, кастдева в записи нет</b> — единственный открытый вопрос про «пожелания»; нет вопросов про объём, типовые или нетиповые документы и чью форму, кто решает («Юра» всплыл случайно), бюджет и критерий успеха теста. В брифе SDR поля про долю нетиповых и текущий ИИ тоже пустые. A2.1 не выше 3, A2.2 не выше 2.<span class="ts">00:00:00–00:04:22 · 00:51:54–00:52:25</span></li>
+                  <li><b>Ключевые боли не показаны в деле</b> — практика: запрос про ст. 222 ГК живьём, ссылка на Гарант «сейчас переделаем»; анонимизация объяснена голосом; составление претензии или иска не показано. «Диск и память» заняли время при том, что клиент просил другое.<span class="ts">00:06:09–00:09:23 · 00:23:18–00:24:03</span></li>
+                  <li><b>Неподтверждённые гарантии юрфирме (A5.2 = 0)</b> — «Мамой клянусь будет», «мы им напрямую не говорим, они не спрашивают… они закрывают глаза», «мы не оператор персональных данных, это как Яндекс.Диск», «гарантируем, что кроме вас ни у кого доступа не будет». Фразы «AI помогает, юрист проверяет» нет.<span class="ts">00:46:42–00:49:20 · 00:57:45–00:58:14</span></li>
+                  <li><b>Вопросы клиента без ответа</b> — биллинг и учёт времени через Jeffit отложен «на конец» и не закрыт, транскрибация проигнорирована, экспорт чатов «не знаю».<span class="ts">00:03:54–00:04:23 · 00:42:18–00:43:47 · 00:58:55–01:00:18</span></li>
+                  <li><b>Закрытие без параметров</b> — тест на 3–4 аккаунта «на следующей неделе», но нет боли для проверки, кейсов, метрики, даты старта; на прямой вопрос «во сколько это нам выйдет» цена лицензии не названа.<span class="ts">00:49:20–00:52:25</span></li>
+                  <li><b>Сырые моменты показа</b> — «на этой сборке ещё нет», показ «на другой сборке», ссылка на Гарант не кликается.<span class="ts">00:22:04–00:22:37 · 00:39:38–00:40:08</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="lbl">Карта: боль клиента → показанный кейс <span class="hint">нажми на строку — раскроется разбор</span></div>
+            <div class="map">
+              <div class="mitem">
+                <div class="mrow"><div class="pain">Потерян доступ к Claude; «как мы пользуемся легально?»</div><div class="arr">→</div><div class="case"><b>B1 · Корпоративный доступ к моделям</b> <span class="badge weak">◐ частично</span></div><div class="chev">›</div></div>
+                <div class="mdetail"><p>Элементы максимума: мультимодельность ✓ (Claude, GPT, Gemini, Perplexity, российские модели; выбор модели в чате), корпоративный доступ ✓ (корпоративный аккаунт и контракт), без VPN и иностранных карт ✓, анонимайзер ✓ голосом, с ограничениями. Связка «безопасно и официально» ✗: вопрос про легальность поднял клиент (реактивно), ответ — «они закрывают глаза», «мамой клянусь», то есть не «официально», а «пока не замечают». Максимум невозможен по гейту (противоречит минусу A5.2), поставлена половина. <span class="sc">Балл: 5 / 10.</span></p><div class="ts">Тайминг: 00:04:57–00:05:40 · 00:24:03–00:24:35 · 00:46:06–00:49:20</div></div>
+              </div>
+              <div class="mitem">
+                <div class="mrow"><div class="pain">Обезличивание документов, ПДн, адвокатская тайна</div><div class="arr">→</div><div class="case"><b>B2 · Безопасность и анонимизация</b> <span class="badge weak">◐ частично</span></div><div class="chev">›</div></div>
+                <div class="mdetail"><p>Анонимайзер объяснён ✓ (кодируются ФИО и паспорта, ответ возвращается в интерфейсе, не работает для сканов и картинок), локальные российские модели упомянуты ✓, хостинг Selectel назван ✓. «Данные не покидают инфраструктуру» только для локальных моделей, для внешних ответственность возложена на пользователя; встреча с ИБ/ИТ не предложена ✗; показ анонимизации на документе клиента в записи не виден ✗. В брифе клиент сравнивает облако и закрытый контур, а Кирилл сразу назвал облако оптимальным без обсуждения on-prem. <span class="sc">Балл: 5 / 10.</span></p><div class="ts">Тайминг: 00:06:09–00:09:23 · 00:57:07–00:58:55</div></div>
+              </div>
+              <div class="mitem">
+                <div class="mrow"><div class="pain">Совместная работа и общий контекст по делу</div><div class="arr">→</div><div class="case"><b>B5 · Совместная работа с командой</b> <span class="badge weak">◐ частично</span></div><div class="chev">›</div></div>
+                <div class="mdetail"><p>Шаринг документа с уведомлением на почту ✓, одновременное редактирование ✓, история версий и восстановление ✓. Права доступа ✗ не показаны; сравнение версии контрагента ✗ (мельком, без показа). «Общий контекст по делу» закрыт скорее функцией диска и памяти, чем совместным редактированием; релевантность кейса по словам клиента невысокая (одна фраза в запросе, 00:03:16). <span class="sc">Балл: 5 / 10.</span></p><div class="ts">Тайминг: 00:17:17–00:19:12</div></div>
+              </div>
+              <div class="mitem">
+                <div class="mrow"><div class="pain">Составление договоров, претензий, исков</div><div class="arr">→</div><div class="case"><b>B11 · Создание документа через чат в открытом документе</b> <span class="badge weak">◐ частично</span></div><div class="chev">›</div></div>
+                <div class="mdetail"><p>Открытый договор ✓, чат справа ✓, запрос на конкретное изменение (замена стороны «ZIL → ООО Lex Bareilles») ✓ частично. Создание ДС, письма или претензии ✗ не показано; показан режим правок, а не создание нового документа на базе договора. Релевантность не подтверждена: форма документа не выяснена (типовые или нетиповые, чья форма). <span class="sc">Балл: 4 / 8.</span></p><div class="ts">Тайминг: 00:17:17–00:18:35 · 00:35:31–00:36:54</div></div>
+              </div>
+              <div class="mitem">
+                <div class="mrow"><div class="pain">Нормативка и судебная практика</div><div class="arr">→</div><div class="case"><b>B14 · Судебная практика со ссылками</b> <span class="badge weak">◐ частично</span></div><div class="chev">›</div></div>
+                <div class="mdetail"><p>Запрос про ст. 222 ГК сделан живьём, а не заранее подготовленным ✗; ссылка на источник «сейчас переделаем, чтобы прямо здесь была ссылочка, провалюсь в Гарант» — перехода в источник нет. Поиск по судебной практике не показан: Reputation (300+ млн дел) и Casus Legal (суды высших инстанций, Глосса, налоги, английское право) названы голосом; Гарант «тестируем, ищем как Искра». Живой запрос без перехода в источник — потолок половина. <span class="sc">Балл: 5 / 10.</span></p><div class="ts">Тайминг: 00:09:23–00:12:39 · 00:23:18–00:24:03 · 00:41:42–00:42:18</div></div>
+              </div>
+            </div>
+            <p class="fn">Метки: ✓ закрыт · ◐ частично · ⚠ лишнее · → не показан. Лишнего и непоказанных релевантных кейсов нет: все пять кейсов показаны частично. Вне продукта и в карте не оценивались: кастомные MCP-коннекторы, командные скиллы и проекты, аналитика расхода кредитов, экспорт чатов, биллинг и учёт времени через Jeffit (о них честно сказано «пока нет» или «не знаю»), транскрибация (ответа в записи нет). Кейса на «диск и память» в чеклисте v5.4 нет, в максимум он не входит. Сценарии пересчёта: без B5 — 43/100 = 43,0%; без B11 (форма документов не выяснена) — 44/102 = 43,1%; если считать релевантным и непоказанным B7 (проверка договора, названа в CRM, но не клиентом в записи) — 48/122 = 39,3%; оптимистичный вариант (B1 и B2 по 10, A5.2 = 1, A2.3 = 10, A4.2 = 4) — 69/110 = 62,7%. Критичных провалов нет; потолок по расфокусу не изменил итог.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="pad">
+          <div class="top">
+            <span class="logo">D</span><span class="wordmark">doczilla</span>
+            <span class="tail">Разбор демо · v5.4</span>
+          </div>
+
+          <div class="block" style="margin-top:26px">
+            <div class="lbl">Действия к следующей встрече с этим клиентом</div>
+            <div class="todo">
+              <div class="ti"><span class="n">1</span><p><b>Уточнить у клиента: чья форма документов, объём и критерии проверки нестандартных документов.</b> Также кто принимает решение (управляющий партнёр, «Юра»), главный сценарий для теста и метрика успеха.</p></div>
+              <div class="ti"><span class="n">2</span><p><b>Тестовый доступ в отдельной сборке на 3–4 аккаунта «на следующей неделе».</b> Клиент присылает число аккаунтов и имейлы (Татьяна, Дмитрий, Юра, Филипп); определить боль для проверки, кейсы, метрику и дату старта. <span class="ts" style="display:inline">00:51:20–00:52:25</span></p></div>
+              <div class="ti"><span class="n">3</span><p><b>Follow-up письмо (задача в CRM, срок 27.11.2026 17:56).</b> Цена лицензии в рублях на 13 человек, ответы на вопросы письма клиента от 24.11 (данные, 152-ФЗ, экспорт и удаление, условия внедрения и поддержки), письменный ответ про легальность доступа к моделям и статус обработки ПДн, согласованный с юристами Doczilla. <span class="ts" style="display:inline">00:49:20–00:50:38 · 00:57:07–00:58:55</span></p></div>
+              <div class="ti"><span class="n">4</span><p><b>Вернуться с ответами и показом.</b> Экспорт чатов и массовая выгрузка документов (обещано «вернуться»), короткое видео админки с расходом по пользователям, биллинг и учёт времени через Jeffit, транскрибация. Сроков в записи нет. <span class="ts" style="display:inline">00:03:54–00:04:23 · 00:45:40–00:46:06 · 00:58:55–01:00:18</span></p></div>
+              <div class="ti"><span class="n">5</span><p><b>Прислать запись, расшифровку и видео встречи.</b> Обещано в начале записи. <span class="ts" style="display:inline">00:00:00–00:00:57</span></p></div>
+              <div class="ti"><span class="n">6</span><p><b>Организовать встречу для Максима по партнёрской программе.</b> Из комментария SDR в CRM от 24.11; в записи не звучало. Решение по переводу лида в сделку в CRM пока не принято (задача открыта).</p></div>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="lbl">Топ-3 действия, которые можно улучшить</div>
+            <div class="todo">
+              <div class="ti"><span class="n">1</span><p><b>Закрыть развилку и провести кастдев до показа.</b> Объём и типы документов (типовые или нетиповые, чья форма), кто решает, бюджет, сроки и 2–3 приоритета из списка задач; опираться на бриф SDR и письмо клиента и отвечать на заданные в нём вопросы про цену, экспорт и данные.</p></div>
+              <div class="ti"><span class="n">2</span><p><b>Показывать закрытие названных болей на живом и заранее подготовленном материале.</b> Запрос по судебной практике и нормативке со ссылками и переходом в источник, анонимайзер на документе клиента, составление претензии или иска в редакторе; вместо обзора функций и ответов про кредиты.</p></div>
+              <div class="ti"><span class="n">3</span><p><b>Согласовывать формулировки про доступ к моделям, ПДн и адвокатскую тайну и оформлять пилот.</b> Без «мамой клянусь», «они закрывают глаза», «мы не оператор»; пилот с понятными параметрами: кто тестирует, какую боль проверяем, какие кейсы настраиваем, метрика успеха, дата старта и созвон по итогам; цену называть в рублях.</p></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="arw" id="prev" aria-label="Назад">‹</button>
+    <div class="dots"><span class="dt on" data-i="0"></span><span class="dt" data-i="1"></span><span class="dt" data-i="2"></span></div>
+    <span class="pageno" id="pageno">1 / 3</span>
+    <button class="arw" id="next" aria-label="Вперёд">›</button>
+  </div>
+</div>
+
+<script>
+  var view=document.getElementById('view'),
+      track=document.getElementById('track'),
+      slides=track.querySelectorAll('.slide'),
+      dots=document.querySelectorAll('.dt'),
+      prev=document.getElementById('prev'),
+      next=document.getElementById('next'),
+      pageno=document.getElementById('pageno'),
+      n=slides.length,
+      i=0;
+  track.style.width=(n*100)+'%';
+  slides.forEach(function(s){ s.style.width=(100/n)+'%'; });
+  function setH(){ view.style.height=slides[i].offsetHeight+'px'; }
+  function go(k){
+    i=Math.max(0,Math.min(n-1,k));
+    track.style.transform='translateX(-'+(i*(100/n))+'%)';
+    setH();
+    dots.forEach(function(d,k){ d.classList.toggle('on',k===i); });
+    prev.disabled=(i===0); next.disabled=(i===slides.length-1);
+    pageno.textContent=(i+1)+' / '+slides.length;
+  }
+  prev.onclick=function(){ go(i-1); };
+  next.onclick=function(){ go(i+1); };
+  dots.forEach(function(d){ d.onclick=function(){ go(+d.dataset.i); }; });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight') go(i+1);
+    if(e.key==='ArrowLeft') go(i-1);
+  });
+  window.addEventListener('resize',setH);
+  window.addEventListener('load',function(){ go(0); });
+
+  // раскрытие / сворачивание строк карты болей + пересчёт высоты карусели
+  document.querySelectorAll('.map .mitem .mrow').forEach(function(row){
+    row.addEventListener('click', function(){
+      row.parentElement.classList.toggle('open');
+      setTimeout(setH, 330);
+    });
+  });
+
+  go(0);
+</script>
+</body>
+</html>
